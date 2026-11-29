@@ -95,19 +95,23 @@ function readCache(page) {
     const entry = JSON.parse(localStorage.getItem(cachePrefix + page));
     const age = Date.now() - entry?.savedAt;
     if (
-      !Number.isFinite(age) || age < 0 || age > staleTTL ||
+      !Number.isFinite(age) ||
+      age < 0 ||
+      age > staleTTL ||
       typeof entry.hasNext !== "boolean" ||
       !Array.isArray(entry.releases) ||
       entry.releases.length > pageSize ||
-      !entry.releases.every((release) =>
-        release &&
-        typeof release.version === "string" &&
-        typeof release.description === "string" &&
-        typeof release.url === "string" &&
-        release.url.startsWith(releasePage + "/tag/") &&
-        Number.isFinite(release.publishedAt)
+      !entry.releases.every(
+        (release) =>
+          release &&
+          typeof release.version === "string" &&
+          typeof release.description === "string" &&
+          typeof release.url === "string" &&
+          release.url.startsWith(releasePage + "/tag/") &&
+          Number.isFinite(release.publishedAt),
       )
-    ) return null;
+    )
+      return null;
     return { ...entry, fresh: age < cacheTTL };
   } catch {
     return null;
@@ -127,7 +131,10 @@ let firstPageSavedAt = 0;
 
 function getRateLimitReset() {
   try {
-    return Math.max(rateLimitedUntil, Number(localStorage.getItem(cachePrefix + "retry")) || 0);
+    return Math.max(
+      rateLimitedUntil,
+      Number(localStorage.getItem(cachePrefix + "retry")) || 0,
+    );
   } catch {
     return rateLimitedUntil;
   }
@@ -137,11 +144,19 @@ function rememberRateLimit(response) {
   if (response.status !== 429 && response.status !== 403) return;
   const retryAfter = response.headers.get("Retry-After");
   const reset = response.headers.get("X-RateLimit-Reset");
-  if (response.status === 403 && retryAfter === null &&
-      response.headers.get("X-RateLimit-Remaining") !== "0") return;
+  if (
+    response.status === 403 &&
+    retryAfter === null &&
+    response.headers.get("X-RateLimit-Remaining") !== "0"
+  )
+    return;
   const now = Date.now();
-  const retryTime = retryAfter === null ? 0 :
-    (/^\d+$/.test(retryAfter) ? now + Number(retryAfter) * 1000 : Date.parse(retryAfter));
+  const retryTime =
+    retryAfter === null
+      ? 0
+      : /^\d+$/.test(retryAfter)
+        ? now + Number(retryAfter) * 1000
+        : Date.parse(retryAfter);
   const resetTime = reset === null ? 0 : Number(reset) * 1000;
   rateLimitedUntil = Math.max(now + 60 * 1000, retryTime || 0, resetTime || 0);
   try {
@@ -153,7 +168,8 @@ function rememberRateLimit(response) {
 
 async function fetchReleasePage(page) {
   const cached = readCache(page);
-  if (cached?.fresh && (page === 1 || cached.savedAt >= firstPageSavedAt)) return cached;
+  if (cached?.fresh && (page === 1 || cached.savedAt >= firstPageSavedAt))
+    return cached;
   if (getRateLimitReset() > Date.now()) {
     if (cached) return { ...cached, stale: true };
     throw new Error("GitHub rate limit reached");
@@ -175,10 +191,14 @@ async function fetchReleasePage(page) {
       throw new Error("Invalid release response");
     }
     const links = response.headers.get("Link");
-    const hasNext = data.length > 0 && (links !== null
-      ? /;\s*rel="next"/.test(links)
-      : data.length === pageSize);
-    const entry = { releases: normalizeReleases(data), hasNext, savedAt: Date.now() };
+    const hasNext =
+      data.length > 0 &&
+      (links !== null ? /;\s*rel="next"/.test(links) : data.length === pageSize);
+    const entry = {
+      releases: normalizeReleases(data),
+      hasNext,
+      savedAt: Date.now(),
+    };
     writeCache(page, entry);
     return entry;
   } catch (error) {
@@ -220,16 +240,19 @@ async function loadReleases() {
       loadedReleases.set(release.url, release);
     }
     if (loadedReleases.size) {
-      const releases = [...loadedReleases.values()]
-        .sort((a, b) => b.publishedAt - a.publishedAt);
+      const releases = [...loadedReleases.values()].sort(
+        (a, b) => b.publishedAt - a.publishedAt,
+      );
       renderReleases(releases);
     }
     nextPage += 1;
     hasMore = entry.hasNext;
     loading = false;
-    updateReleaseControls(entry.stale
-      ? "Showing cached releases. GitHub is temporarily unavailable."
-      : "");
+    updateReleaseControls(
+      entry.stale
+        ? "Showing cached releases. GitHub is temporarily unavailable."
+        : "",
+    );
     autoLoad = hasMore && !entry.stale;
   } catch {
     loading = false;
@@ -257,9 +280,12 @@ if (releaseList) {
   releaseList.after(controls);
 
   if ("IntersectionObserver" in window) {
-    observer = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) loadReleases();
-    }, { rootMargin: "200px" });
+    observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) loadReleases();
+      },
+      { rootMargin: "200px" },
+    );
   }
 }
 
