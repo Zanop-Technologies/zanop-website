@@ -193,7 +193,9 @@ async function fetchReleasePage(page) {
     const links = response.headers.get("Link");
     const hasNext =
       data.length > 0 &&
-      (links !== null ? /;\s*rel="next"/.test(links) : data.length === pageSize);
+      (links !== null
+        ? /;\s*rel="next"/.test(links)
+        : data.length === pageSize);
     const entry = {
       releases: normalizeReleases(data),
       hasNext,
@@ -222,7 +224,9 @@ function updateReleaseControls(message) {
   loadButton.hidden = !hasMore;
   loadButton.style.display = hasMore ? "" : "none";
   loadButton.disabled = loading;
-  loadButton.textContent = loading ? "Loading releases..." : "Load older releases";
+  loadButton.textContent = loading
+    ? "Loading releases..."
+    : "Load older releases";
   loadStatus.textContent = message;
 }
 
