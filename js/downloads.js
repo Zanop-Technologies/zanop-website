@@ -243,7 +243,7 @@ async function loadReleases() {
     for (const release of entry.releases) {
       loadedReleases.set(release.url, release);
     }
-    if (loadedReleases.size) {
+    if (loadedReleases.size || !entry.hasNext) {
       const releases = [...loadedReleases.values()].sort(
         (a, b) => b.publishedAt - a.publishedAt,
       );
@@ -255,7 +255,9 @@ async function loadReleases() {
     updateReleaseControls(
       entry.stale
         ? "Showing cached releases. GitHub is temporarily unavailable."
-        : "",
+        : loadedReleases.size === 0 && !hasMore
+          ? "No releases have been published yet."
+          : "",
     );
     autoLoad = hasMore && !entry.stale;
   } catch {
