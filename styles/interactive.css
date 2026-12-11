@@ -40,3 +40,121 @@ section.latest-release span {
 section.latest-release span:empty {
   display: none;
 }
+
+a.social-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 16px;
+  padding: 12px 18px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+a.social-btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+a.social-btn:hover {
+  transform: translateY(-2px);
+}
+
+a.social-btn:active {
+  transform: translateY(0);
+}
+
+a.social-btn:focus-visible {
+  outline: 2px solid #f4f6f8;
+  outline-offset: 3px;
+}
+
+a.social-btn--github {
+  background-color: #101411;
+  border-color: #fff;
+  color: #fff;
+}
+
+a.social-btn--github:hover {
+  background-color: #24292f;
+}
+
+a.social-btn--discord {
+  background-color: #5865f2;
+  color: #fff;
+}
+
+a.social-btn--discord:hover {
+  background-color: #4752c4;
+}
+
+a.social-btn--youtube {
+  background-color: #cc0000;
+  color: #fff;
+}
+
+a.social-btn--youtube:hover {
+  background-color: #a30000;
+}
+
+a.social-btn--bluesky {
+  background-color: #0066cc;
+  color: #fff;
+}
+
+a.social-btn--bluesky:hover {
+  background-color: #0057ad;
+}
+
+a.social-btn--forum {
+  background-color: #0f766e;
+  color: #f0fdfa;
+}
+
+a.social-btn--forum:hover {
+  background-color: #115e59;
+}
+
+a.social-btn--email {
+  background-color: #e4e7ea;
+  color: #111214;
+}
+
+a.social-btn--email:hover {
+  background-color: #fff;
+}
+
+a.social-btn--legal {
+  background-color: transparent;
+  border-color: rgba(232, 234, 237, 0.55);
+  color: #f4f6f8;
+}
+
+a.social-btn--legal:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: #f4f6f8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.social-btn {
+    transition: none;
+  }
+
+  a.social-btn:hover,
+  a.social-btn:active {
+    transform: none;
+  }
+}
