@@ -60,7 +60,7 @@ class SiteNavbar extends HTMLElement {
       },
       {
         name: "all",
-        timeZone: "Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC",
+        timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC",
         year: 2026,
         month: 12,
         day: 27,
