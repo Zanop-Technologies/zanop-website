@@ -54,16 +54,16 @@ class SiteNavbar extends HTMLElement {
       {
         name: "southeast-asia",
         timeZone: "Asia/Singapore",
-        year: 2027,
-        month: 1,
-        day: 15,
+        year: 2026,
+        month: 12,
+        day: 28,
       },
       {
         name: "all",
-        timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC",
-        year: 2027,
-        month: 1,
-        day: 17,
+        timeZone: "Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC",
+        year: 2026,
+        month: 12,
+        day: 27,
       },
     ];
 
