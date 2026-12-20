@@ -7,12 +7,12 @@ class SiteNavbar extends HTMLElement {
           <p>
             <strong data-countdown="southeast-asia">--</strong>
             <span data-countdown-unit="southeast-asia">days</span>
-            <span class="announcement-date">in Southeast Asia · Dec 28</span>
+            <span class="announcement-date">in Southeast Asia · Dec 20</span>
           </p>
           <p>
             <strong data-countdown="all">--</strong>
             <span data-countdown-unit="all">days</span>
-            <span class="announcement-date">for everyone · Dec 27</span>
+            <span class="announcement-date">for everyone · Dec 20</span>
           </p>
         </div>
       </aside>
@@ -56,14 +56,14 @@ class SiteNavbar extends HTMLElement {
         timeZone: "Asia/Singapore",
         year: 2026,
         month: 12,
-        day: 28,
+        day: 20,
       },
       {
         name: "all",
         timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC",
         year: 2026,
         month: 12,
-        day: 27,
+        day: 20,
       },
     ];
 
