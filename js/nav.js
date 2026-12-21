@@ -25,6 +25,7 @@ class SiteNavbar extends HTMLElement {
         <nav class="list" aria-label="Main navigation">
           <a href="index.html">Home</a>
           <a href="about.html">About</a>
+          <a href="contributing.html">Contributing</a>
           <a href="contact.html">Contact Us</a>
           <a href="socials.html">Socials</a>
           <a href="downloads.html">Downloads</a>
