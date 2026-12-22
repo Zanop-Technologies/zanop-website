@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" >
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" >
     <title>Zanop Technologies &rightarrow; About</title>
     <meta
       name="description"
@@ -46,6 +46,7 @@
     <link rel="stylesheet" href="styles/cta.css" >
     <link rel="stylesheet" href="styles/interactive.css" >
     <link rel="stylesheet" href="styles/features.css" >
+    <link rel="stylesheet" href="styles/about.css" >
     <script src="js/nav.js" defer></script>
   </head>
 
@@ -60,7 +61,7 @@
         >
       </div>
     </section>
-    <main>
+    <main class="about-page">
       <section class="latest-release glass">
         <h1>Where it started</h1>
         <span>
@@ -83,26 +84,30 @@
       <section class="latest-release glass">
         <div class="latest-release-badge">Variants</div>
         <h1>What the kernel runs</h1>
-        <table>
-          <tbody>
-            <tr>
-              <th>Variant</th>
-              <th>What it is</th>
-            </tr>
-            <tr>
-              <td>Zanop Desktop OS</td>
-              <td>Desktop build; applications are packaged as .sft files</td>
-            </tr>
-            <tr>
-              <td>Zanop Mobile OS</td>
-              <td>Build aimed at phones</td>
-            </tr>
-            <tr>
-              <td>Zanop Television OS</td>
-              <td>Build for televisions and set-top boxes</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="about-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Variant</th>
+                <th>What it is</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Zanop Desktop OS</td>
+                <td>Desktop build; applications are packaged as .sft files</td>
+              </tr>
+              <tr>
+                <td>Zanop Mobile OS</td>
+                <td>Build aimed at phones</td>
+              </tr>
+              <tr>
+                <td>Zanop Television OS</td>
+                <td>Build for televisions and set-top boxes</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </section>
       <section class="latest-release glass">
         <h1>How we approach it</h1>
