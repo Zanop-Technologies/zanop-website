@@ -69,6 +69,19 @@
   white-space: nowrap;
 }
 
+.variant-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.variant-name svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: #f1f2f3;
+}
+
 @media (max-width: 850px) {
   .about-page {
     margin-bottom: 40px;
@@ -116,5 +129,6 @@
 
   .about-page td:first-child {
     margin-bottom: 4px;
+    white-space: normal;
   }
 }
