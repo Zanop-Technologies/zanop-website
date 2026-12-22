@@ -8,6 +8,33 @@
   margin-bottom: 32px;
 }
 
+.download-section {
+  display: grid;
+  gap: 18px;
+}
+
+.download-section + .download-section {
+  margin-top: 48px;
+}
+
+.download-section-title {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.download-section-intro {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.download-section-intro p {
+  margin-top: 8px;
+  color: #c4cbd0;
+  line-height: 1.6;
+}
+
 .downloads-intro h1 {
   font-size: clamp(2.5rem, 7vw, 4.5rem);
   letter-spacing: -0.06em;
@@ -55,11 +82,29 @@
   font-size: 1.6rem;
 }
 
+.release-assets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.release-assets .release-link {
+  min-height: 38px;
+}
+
 .release-description {
   min-height: 3.2em;
   margin-bottom: 24px;
   color: #c4cbd0;
   line-height: 1.6;
+}
+
+.release-date {
+  margin-bottom: 20px;
+  color: #c4cbd0;
 }
 
 .release-link {
@@ -86,6 +131,11 @@
 @media (max-width: 700px) {
   .downloads-page {
     padding-top: 16px;
+  }
+
+  .download-section-intro {
+    align-items: start;
+    flex-direction: column;
   }
 }
 

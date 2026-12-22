@@ -49,6 +49,8 @@
     <link rel="stylesheet" href="styles/downloads.css" >
     <script src="js/nav.js" defer></script>
     <script src="js/downloads.js" defer></script>
+    <script src="js/zanop-kernel-api.js" defer></script>
+    <script src="js/kernel-downloads.js" defer></script>
   </head>
 
   <body>
@@ -56,13 +58,52 @@
     <main class="page downloads-page">
       <header class="downloads-intro">
         <h1>Downloads</h1>
-        <p>Public Developer Release builds of Zanop Desktop OS.</p>
+        <p>
+          Public Developer Release builds of Zanop Desktop OS and Zanop Kernel.
+        </p>
       </header>
       <section
-        class="release-list"
-        id="release-list"
-        aria-label="Available releases"
-      ></section>
+        class="download-section"
+        aria-labelledby="desktop-releases-title"
+      >
+        <h2 class="download-section-title" id="desktop-releases-title">
+          Zanop Desktop OS
+        </h2>
+        <section
+          class="release-list"
+          id="release-list"
+          aria-label="Available Desktop OS releases"
+        ></section>
+      </section>
+      <section class="download-section" aria-labelledby="kernel-releases-title">
+        <header class="download-section-intro">
+          <div>
+            <h2 class="download-section-title" id="kernel-releases-title">
+              Zanop Kernel
+            </h2>
+            <p>
+              Browse recent public kernel releases and their downloadable assets.
+            </p>
+          </div>
+          <a
+            class="release-link"
+            href="https://github.com/Zanop-Technologies/zanop-kernel/releases"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View all releases
+          </a>
+        </header>
+        <p class="release-status" id="kernel-release-status" role="status">
+          Loading kernel releases...
+        </p>
+        <section
+          class="release-list"
+          id="kernel-release-list"
+          aria-label="Available Zanop Kernel releases"
+          aria-busy="true"
+        ></section>
+      </section>
     </main>
   </body>
 </html>
