@@ -4,17 +4,29 @@ html {
   background-color: black;
   font-family: "Miranda Sans", sans-serif;
   color: white;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 body {
   min-height: 100vh;
   line-height: 1.5;
+  overflow-x: clip;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+  height: auto;
 }
 
 main.page {
   max-width: 900px;
   margin: 48px auto;
   padding: 0 24px;
+  padding-left: max(24px, env(safe-area-inset-left));
+  padding-right: max(24px, env(safe-area-inset-right));
 }
 
 main.page h1 {
@@ -96,6 +108,19 @@ body {
 
   background-size: 80px 80px;
   background-attachment: fixed;
+}
+
+@media (max-width: 850px) {
+  body {
+    background-attachment: scroll;
+    background-size: 48px 48px;
+  }
+
+  main.page {
+    margin: 28px auto 40px;
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
 }
 
 /* Optional: fade the grid toward the edges */

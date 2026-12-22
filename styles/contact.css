@@ -89,8 +89,17 @@
 }
 
 .contact-link strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   margin-bottom: 6px;
   font-size: 1.2rem;
+}
+
+.contact-link svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
 }
 
 .contact-link > span:last-child {
