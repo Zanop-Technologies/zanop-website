@@ -50,21 +50,24 @@ site-navbar {
   display: none;
   width: 44px;
   height: 44px;
-  padding: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 11px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
   cursor: pointer;
   flex-shrink: 0;
+  overflow: visible;
 }
 
 .nav-toggle span {
   display: block;
   width: 100%;
-  height: 2px;
-  margin: 5px 0;
-  background: #f4f6f8;
+  height: 3px;
+  margin: 3px 0;
+  background: #ffffff;
   border-radius: 2px;
+  flex-shrink: 0;
   transition:
     transform 0.2s ease,
     opacity 0.2s ease;
@@ -76,7 +79,7 @@ site-navbar {
 }
 
 header.main.nav-open .nav-toggle span:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
+  transform: translateY(9px) rotate(45deg);
 }
 
 header.main.nav-open .nav-toggle span:nth-child(2) {
@@ -84,7 +87,7 @@ header.main.nav-open .nav-toggle span:nth-child(2) {
 }
 
 header.main.nav-open .nav-toggle span:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
+  transform: translateY(-9px) rotate(-45deg);
 }
 
 .announcement-countdowns strong {
