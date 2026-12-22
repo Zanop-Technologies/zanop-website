@@ -129,7 +129,7 @@ class SiteNavbar extends HTMLElement {
     });
 
     window.addEventListener("resize", () => {
-      if (window.innerWidth > 850) setMenuOpen(false);
+      if (window.innerWidth > 920) setMenuOpen(false);
     });
   }
 }
