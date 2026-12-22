@@ -20,6 +20,23 @@
   overflow-wrap: anywhere;
 }
 
+.about-page .latest-release a {
+  color: #f4f7ff;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.about-page .latest-release a:hover,
+.about-page .latest-release a:focus-visible {
+  color: #ffffff;
+}
+
+.about-page .latest-release a:focus-visible {
+  outline: 2px solid #f4f7ff;
+  outline-offset: 3px;
+}
+
 .about-table-wrap {
   flex-basis: 100%;
   width: 100%;
