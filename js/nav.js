@@ -1,6 +1,29 @@
+// Set to true to show the announcement banner above the navbar.
+// Update the text below and the countdown dates in showCountdowns().
+const SHOW_ANNOUNCEMENT = false;
+
+const ANNOUNCEMENT_HTML = `
+      <aside class="announcement" aria-label="Official launch dates" aria-live="polite">
+        <p class="announcement-title">We will officially launch</p>
+        <div class="announcement-countdowns">
+          <p>
+            <strong data-countdown="southeast-asia">--</strong>
+            <span data-countdown-unit="southeast-asia">days</span>
+            <span class="announcement-date">in Southeast Asia · Dec 20</span>
+          </p>
+          <p>
+            <strong data-countdown="all">--</strong>
+            <span data-countdown-unit="all">days</span>
+            <span class="announcement-date">for everyone · Dec 20</span>
+          </p>
+        </div>
+      </aside>
+`;
+
 class SiteNavbar extends HTMLElement {
   connectedCallback() {
     this.innerHTML = `
+      ${SHOW_ANNOUNCEMENT ? ANNOUNCEMENT_HTML : ""}
       <header class="main glass">
         <a href="/" id="logo">
           <img id="h-img" src="assets/logo.svg" alt="Zanop Technologies Logo">
@@ -31,6 +54,65 @@ class SiteNavbar extends HTMLElement {
         </nav>
       </header>
     `;
+
+    const showCountdowns = () => {
+      const getDaysUntil = (year, month, day, timeZone) => {
+        const parts = new Intl.DateTimeFormat("en-US", {
+          timeZone,
+          year: "numeric",
+          month: "numeric",
+          day: "numeric",
+        }).formatToParts(new Date());
+        const today = Object.fromEntries(
+          parts.map(({ type, value }) => [type, Number(value)]),
+        );
+        const currentDate = Date.UTC(today.year, today.month - 1, today.day);
+        const targetDate = Date.UTC(year, month - 1, day);
+
+        return (targetDate - currentDate) / 86_400_000;
+      };
+
+      const countdowns = [
+        {
+          name: "southeast-asia",
+          timeZone: "Asia/Singapore",
+          year: 2026,
+          month: 12,
+          day: 20,
+        },
+        {
+          name: "all",
+          timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC",
+          year: 2026,
+          month: 12,
+          day: 20,
+        },
+      ];
+
+      let completedCount = 0;
+
+      countdowns.forEach(({ name, timeZone, year, month, day }) => {
+        const days = getDaysUntil(year, month, day, timeZone);
+        const countdown = this.querySelector(
+          `[data-countdown="${name}"]`,
+        ).closest("p");
+
+        if (days <= 0) {
+          countdown.hidden = true;
+          completedCount += 1;
+        } else {
+          this.querySelector(`[data-countdown="${name}"]`).textContent = days;
+          this.querySelector(`[data-countdown-unit="${name}"]`).textContent =
+            days === 1 ? "day" : "days";
+        }
+      });
+
+      if (completedCount === countdowns.length) {
+        this.querySelector(".announcement").hidden = true;
+      }
+    };
+
+    if (SHOW_ANNOUNCEMENT) showCountdowns();
 
     const currentPage =
       window.location.pathname.split("/").pop() || "index.html";
