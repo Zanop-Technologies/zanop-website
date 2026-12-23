@@ -1,0 +1,134 @@
+.about-page {
+  max-width: 900px;
+  margin: 0 auto 48px;
+  padding: 0 24px;
+  padding-left: max(24px, env(safe-area-inset-left));
+  padding-right: max(24px, env(safe-area-inset-right));
+}
+
+.about-page .latest-release {
+  width: 100%;
+  margin: 16px 0 0;
+}
+
+.about-page .latest-release h1 {
+  min-width: 0;
+}
+
+.about-page .latest-release span,
+.about-page .latest-release a {
+  overflow-wrap: anywhere;
+}
+
+.about-page .latest-release a {
+  color: #f4f7ff;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.about-page .latest-release a:hover,
+.about-page .latest-release a:focus-visible {
+  color: #ffffff;
+}
+
+.about-page .latest-release a:focus-visible {
+  outline: 2px solid #f4f7ff;
+  outline-offset: 3px;
+}
+
+.about-table-wrap {
+  flex-basis: 100%;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.about-page table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.about-page th,
+.about-page td {
+  padding: 12px 10px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: #d4d6d9;
+}
+
+.about-page th {
+  color: #f1f2f3;
+  font-weight: 700;
+}
+
+.about-page td:first-child {
+  color: #f1f2f3;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.variant-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.variant-name svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: #f1f2f3;
+}
+
+@media (max-width: 850px) {
+  .about-page {
+    margin-bottom: 40px;
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+
+  .about-page .latest-release {
+    padding: 20px 16px;
+  }
+
+  .about-page .latest-release h1 {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .about-page thead {
+    display: none;
+  }
+
+  .about-page table,
+  .about-page tbody,
+  .about-page tr,
+  .about-page td {
+    display: block;
+    width: 100%;
+  }
+
+  .about-page tr {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .about-page tr:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .about-page td {
+    padding: 2px 0;
+    border-bottom: none;
+    white-space: normal;
+  }
+
+  .about-page td:first-child {
+    margin-bottom: 4px;
+    white-space: normal;
+  }
+}

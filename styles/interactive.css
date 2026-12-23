@@ -41,6 +41,16 @@ section.latest-release span:empty {
   display: none;
 }
 
+@media (max-width: 850px) {
+  section.latest-release {
+    padding: 20px 16px;
+  }
+
+  section.latest-release h1 {
+    font-size: 1.3rem;
+  }
+}
+
 a.social-btn {
   display: flex;
   align-items: center;
