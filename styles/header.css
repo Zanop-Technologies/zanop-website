@@ -8,44 +8,6 @@ site-navbar {
   display: block;
 }
 
-.announcement {
-  position: relative;
-  z-index: 3;
-  width: calc(100% - 48px);
-  max-width: 1200px;
-  margin: 16px auto 0;
-  padding: 12px 20px;
-  z-index: 3;
-
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-
-  color: #e8fff6;
-  background: #102b28;
-  border: 1px solid rgba(148, 236, 201, 0.22);
-  border-radius: 12px;
-}
-
-.announcement-title {
-  flex-shrink: 0;
-  color: #b7efd8;
-  font-weight: 600;
-}
-
-.announcement-countdowns {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 8px 24px;
-}
-
-.announcement-countdowns p {
-  color: #e8fff6;
-  white-space: nowrap;
-}
-
 .nav-toggle {
   display: none;
   width: 44px;
@@ -88,16 +50,6 @@ header.main.nav-open .nav-toggle span:nth-child(2) {
 
 header.main.nav-open .nav-toggle span:nth-child(3) {
   transform: translateY(-9px) rotate(-45deg);
-}
-
-.announcement-countdowns strong {
-  color: #a4f0cf;
-  font-size: 1.1rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.announcement-date {
-  color: #c4d9d2;
 }
 
 header.main {
@@ -206,24 +158,6 @@ header.main nav a:focus-visible {
 
 /* Responsive */
 @media (max-width: 850px) {
-  .announcement {
-    width: calc(100% - 24px);
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 6px;
-    margin-top: max(12px, env(safe-area-inset-top));
-    padding: 12px 14px;
-  }
-
-  .announcement-countdowns {
-    justify-content: flex-start;
-    width: 100%;
-  }
-
-  .announcement-countdowns p {
-    white-space: normal;
-  }
-
   header.main {
     width: calc(100% - 24px);
     top: max(8px, env(safe-area-inset-top));
