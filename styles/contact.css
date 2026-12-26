@@ -78,10 +78,18 @@
   min-height: 150px;
   padding: 24px 28px;
   color: #fff;
+  text-decoration: none;
   transition:
     background-color 180ms ease,
     border-color 180ms ease,
     transform 180ms ease;
+}
+
+.contact-page .contact-link:hover,
+.contact-page .contact-link:hover strong,
+.contact-page .contact-link:hover .contact-label,
+.contact-page .contact-link:hover span {
+  text-decoration: none;
 }
 
 .contact-link .contact-label {
@@ -111,6 +119,66 @@
   transform: translateY(-2px);
   border-color: rgba(211, 216, 220, 0.38);
   background: rgba(54, 56, 59, 0.7);
+}
+
+.contact-link--discord {
+  background: linear-gradient(
+    145deg,
+    rgba(63, 74, 212, 0.42),
+    rgba(25, 26, 28, 0.72)
+  ) !important;
+  border-color: rgba(139, 149, 255, 0.55);
+}
+
+.contact-link--discord .contact-label {
+  color: #c5cbff;
+}
+
+.contact-link--discord strong {
+  color: #ffffff;
+}
+
+.contact-link--discord > span:last-child {
+  color: #e4e6ff;
+}
+
+.contact-link--discord:hover {
+  background: linear-gradient(
+    145deg,
+    rgba(63, 74, 212, 0.58),
+    rgba(35, 38, 52, 0.82)
+  ) !important;
+  border-color: #8b95ff;
+}
+
+.contact-link--github {
+  background: linear-gradient(
+    145deg,
+    rgba(36, 41, 47, 0.92),
+    rgba(16, 20, 17, 0.88)
+  ) !important;
+  border-color: rgba(244, 247, 255, 0.45);
+}
+
+.contact-link--github .contact-label {
+  color: #d0d5da;
+}
+
+.contact-link--github strong {
+  color: #ffffff;
+}
+
+.contact-link--github > span:last-child {
+  color: #e2e6ea;
+}
+
+.contact-link--github:hover {
+  background: linear-gradient(
+    145deg,
+    rgba(44, 51, 61, 0.96),
+    rgba(20, 24, 22, 0.94)
+  ) !important;
+  border-color: #f4f7ff;
 }
 
 .contact-note {
